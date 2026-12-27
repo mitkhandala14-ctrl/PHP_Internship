@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration</title>
+</head>
+<body>
+
+    <h2>Employee Registration Form</h2>
+
+    <!-- Employee Registration Form using POST -->
+    <form action="validation.php" method="POST">
+
+        Employee Name:
+        <input type="text" name="name" required>
+        <br><br>
+
+        Employee Email:
+        <input type="email" name="email" required>
+        <br><br>
+
+        Employee Phone:
+        <input type="text" name="phone" required>
+        <br><br>
+
+        Employee Password:
+        <input type="password" name="password" required>
+        <br><br>
+
+        <input type="submit" value="Register">
+
+    </form>
+
+    <br>
+
+    <!-- GET Method Search Form -->
+    <form action="validation.php" method="GET">
+
+        Search Employee:
+        <input type="text" name="employee" required>
+
+        <input type="submit" value="Search">
+
+    </form>
+
+</body>
+</html>
