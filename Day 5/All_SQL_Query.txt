@@ -1,0 +1,197 @@
+Complete MySQL Queries – Notice Board Database
+
+1. Create Database
+CREATE DATABASE notice_board;
+USE notice_board;
+
+2. Create Users Table
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+3. Create Categories Table
+CREATE TABLE categories (
+    category_id INT AUTO_INCREMENT PRIMARY KEY,
+    category_name VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT
+);
+
+
+4. Create Notices Table
+CREATE TABLE notices (
+    notice_id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    description TEXT NOT NULL,
+    user_id INT NOT NULL,
+    category_id INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (user_id)
+        REFERENCES users(user_id),
+
+    FOREIGN KEY (category_id)
+        REFERENCES categories(category_id)
+);
+
+
+5. INSERT Queries
+Insert Users
+INSERT INTO users (name, email, password)
+VALUES
+('Mit', 'mit@gmail.com', 'mit@1514'),
+('Vivek', 'vivek@gmail.com', 'vivek@111'),
+('Mayur', 'mayur@gmail.com', 'mayur@#12');
+
+
+Insert Categories
+INSERT INTO categories (category_name, description)
+VALUES
+('Education', 'Education related notices'),
+('Events', 'College events and programs'),
+('Exams', 'Examination related notices');
+
+
+Insert Notices
+INSERT INTO notices
+(title, description, user_id, category_id)
+VALUES
+('Exam Schedule', 'BCA exam starts from 10 January.', 1, 3),
+('Annual Function', 'Annual function will be held soon.', 2, 2),
+('Assignment Submission', 'Submit assignment before deadline.', 3, 1);
+
+
+6. SELECT Queries
+-- Display all users
+SELECT * FROM users;
+
+-- Display all categories
+SELECT * FROM categories;
+
+-- Display all notices
+SELECT * FROM notices;
+
+-- Display user names and emails
+SELECT name, email FROM users;
+
+-- Display notices by title
+SELECT title FROM notices;
+
+-- Search notice by ID
+SELECT * FROM notices
+WHERE notice_id = 1;
+
+-- Search notices by category
+SELECT * FROM notices
+WHERE category_id = 3;
+
+
+7. UPDATE Queries
+-- Update user name
+UPDATE users
+SET name = 'Meet'
+WHERE user_id = 1;
+
+-- Update user email
+UPDATE users
+SET email = 'meet@example.com'
+WHERE user_id = 1;
+
+-- Update category name
+UPDATE categories
+SET category_name = 'College Events'
+WHERE category_id = 2;
+
+-- Update notice title
+UPDATE notices
+SET title = 'Updated Exam Schedule'
+WHERE notice_id = 1;
+
+-- Update notice description
+UPDATE notices
+SET description = 'Updated BCA examination information.'
+WHERE notice_id = 1;
+
+
+8. DELETE Queries
+-- Delete a notice
+DELETE FROM notices
+WHERE notice_id = 3;
+
+-- Delete a category (only if no notice references it)
+DELETE FROM categories
+WHERE category_id = 3;
+
+-- Delete a user (only if no notice references them)
+DELETE FROM users
+WHERE user_id = 3;
+
+
+9. JOIN Queries
+INNER JOIN – Notices with User and Category
+SELECT
+    notices.notice_id,
+    notices.title,
+    notices.description,
+    users.name AS posted_by,
+    categories.category_name
+FROM notices
+INNER JOIN users
+ON notices.user_id = users.user_id
+INNER JOIN categories
+ON notices.category_id = categories.category_id;
+
+
+LEFT JOIN – Users with Notices
+SELECT
+    users.name,
+    notices.title
+FROM users
+LEFT JOIN notices
+ON users.user_id = notices.user_id;
+
+
+LEFT JOIN – Categories with Notices
+SELECT
+    categories.category_name,
+    notices.title
+FROM categories
+LEFT JOIN notices
+ON categories.category_id = notices.category_id;
+
+
+10. Additional Database Queries
+-- Show all database tables
+SHOW TABLES;
+
+-- Show users table structure
+DESCRIBE users;
+
+-- Show categories table structure
+DESCRIBE categories;
+
+-- Show notices table structure
+DESCRIBE notices;
+
+-- Count total users
+SELECT COUNT(*) AS total_users FROM users;
+
+-- Count total notices
+SELECT COUNT(*) AS total_notices FROM notices;
+
+-- Count notices in each category
+SELECT
+    categories.category_name,
+    COUNT(notices.notice_id) AS total_notices
+FROM categories
+LEFT JOIN notices
+ON categories.category_id = notices.category_id
+GROUP BY categories.category_id, categories.category_name;
+
+-- Show latest notices first
+SELECT * FROM notices
+ORDER BY created_at DESC;
